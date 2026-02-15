@@ -2,7 +2,8 @@
         "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN"
         "https://struts.apache.org/dtds/struts-6.0.dtd">
 <struts>
-    <constant name="struts.devMode" value="false" />
+    <constant name="struts.devMode" value="true" />
+    <constant name="struts.parameters.requireAnnotations" value="false" />
 
     <package name="default" extends="struts-default" namespace="/">
         <action name="students" class="com.brucemelo.web.action.StudentAction">
@@ -10,6 +11,10 @@
         </action>
         <action name="courses" class="com.brucemelo.web.action.CourseAction">
             <result>/WEB-INF/jsp/courses.jsp</result>
+        </action>
+        <action name="addCourse" class="com.brucemelo.web.action.CourseAction" method="add">
+            <result type="redirectAction">courses</result>
+            <result name="input">/WEB-INF/jsp/courses.jsp</result>
         </action>
     </package>
 </struts>

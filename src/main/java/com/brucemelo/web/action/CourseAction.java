@@ -8,17 +8,21 @@ import java.util.List;
 
 public class CourseAction extends ActionSupport {
     private static final List<Course> courses = new ArrayList<>(List.of(
-            new Course(10, "Web Programming1"),
+            new Course(10, "Web Programming"),
             new Course(20, "Software Architecture"),
             new Course(30, "Databases")
     ));
-    private Integer id;
+    private Long id;
     private String title;
 
     @Override
     public String execute() {
+        return SUCCESS;
+    }
+
+    public String add() {
         if (title != null && !title.isBlank()) {
-            long nextId = id != null ? id : courses.stream().mapToLong(Course::getId).max().orElse(0L) + 10;
+            long nextId = (id != null) ? id : courses.stream().mapToLong(Course::getId).max().orElse(0L) + 10;
             courses.add(new Course(nextId, title.trim()));
         }
         return SUCCESS;
@@ -28,11 +32,19 @@ public class CourseAction extends ActionSupport {
         return courses;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public String getTitle() {
+        return title;
     }
 }

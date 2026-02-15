@@ -9,7 +9,7 @@
 <body>
 <h1>Courses</h1>
 <h2>Add a course</h2>
-<s:form action="courses" method="post">
+<s:form action="addCourse" method="post">
     <label for="id">ID (optional)</label>
     <s:textfield id="id" name="id" />
     <label for="title">Title</label>
